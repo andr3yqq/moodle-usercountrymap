@@ -22,14 +22,10 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-//require_once(__DIR__ . '../../../config.php');
-
 require_once('../../config.php');
 
-// Force no output before headers
 header('Content-Type: application/json');
 
-// Path to GeoJSON file
 $filepath = __DIR__ . '/geo/countries.geo.json';
 
 if (file_exists($filepath)) {

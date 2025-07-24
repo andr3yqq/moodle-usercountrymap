@@ -32,7 +32,7 @@ $PAGE->requires->js(new moodle_url('/local/usercountrymap/vendor/leaflet/leaflet
 $PAGE->requires->js_call_amd('local_usercountrymap/map', 'init', [
         'usermap',
         (new moodle_url('/local/usercountrymap/countries.php'))->out(false),
-        (new moodle_url('/local/usercountrymap/geo/countries.geo.json'))->out(false)
+        (new moodle_url('/local/usercountrymap/geo/countries.geo.json'))->out(false),
 ]);
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/usercountrymap/index.php'));
@@ -44,21 +44,10 @@ require_login();
 
 $allowviewmap = has_capability('local/usercountrymap:viewmap', $context);
 
-$users = $DB->get_records_sql("SELECT country, COUNT(*) as count FROM {user} WHERE deleted = 0 AND country <> '' GROUP BY country");
-
-$countrycounts = [];
-foreach ($users as $record) {
-    $countrycounts[$record->country] = (int)$record->count;
-}
-
-$js_countrycounts = json_encode($countrycounts);
-
-
 $renderer = $PAGE->get_renderer('local_usercountrymap');
 
 echo $OUTPUT->header();
 
 echo $renderer->render_map();
-
 
 echo $OUTPUT->footer();
