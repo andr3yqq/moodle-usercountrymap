@@ -26,3 +26,4 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['pluginname'] = 'User Country Map';
+$string['usercountrymap:viewmap'] = 'View user country map';

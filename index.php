@@ -44,10 +44,10 @@ require_login();
 
 $allowviewmap = has_capability('local/usercountrymap:viewmap', $context);
 
-$renderer = $PAGE->get_renderer('local_usercountrymap');
+$output = $PAGE->get_renderer('local_usercountrymap');
 
-echo $OUTPUT->header();
+$renderable = new \local_usercountrymap\output\countrymap();
 
-echo $renderer->render_map();
-
-echo $OUTPUT->footer();
+echo $output->header();
+echo $output->render($renderable);
+echo $output->footer();

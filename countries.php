@@ -24,30 +24,9 @@
 
 require_once('../../config.php');
 require_login();
-require_capability('moodle/site:config', context_system::instance());
+
+require_once($CFG->dirroot . '/local/usercountrymap/lib.php');
 
 header('Content-Type: application/json');
 
-global $DB;
-
-$users = $DB->get_records_sql("SELECT country, COUNT(*) as count FROM {user} WHERE deleted = 0 AND country <> '' GROUP BY country");
-
-$countrycounts = [];
-$alpha2toalpha3 = [
-        'US' => 'USA',
-        'LT' => 'LTU',
-        'DE' => 'DEU',
-        'FR' => 'FRA',
-        'PL' => 'POL',
-        'IT' => 'ITA',
-];
-
-foreach ($users as $record) {
-    $alpha2 = strtoupper($record->country);
-    if (array_key_exists($alpha2, $alpha2toalpha3)) {
-        $alpha3 = $alpha2toalpha3[$alpha2];
-        $countrycounts[$alpha3] = (int)$record->count;
-    }
-}
-
-echo json_encode($countrycounts);
+echo json_encode(local_usercountrymap_get_country_counts());
