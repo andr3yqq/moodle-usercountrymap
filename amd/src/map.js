@@ -4,10 +4,11 @@
  * Initializes the user map.
  *
  * @param {string} mapId - The ID of the HTML element to render the map in.
- * @param {string} countryCountsUrl - The URL to fetch country counts.
+ * //@param {string} countryCountsUrl - The URL to fetch country counts.
+ * @param {object} countryCounts - Country count
  * @param {string} geoJsonUrl - The URL to fetch GeoJSON data.
  */
-export function init(mapId, countryCountsUrl, geoJsonUrl) {
+export function init(mapId, countryCounts, geoJsonUrl) {
     const map = L.map(mapId).setView([20, 0], 2);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -15,23 +16,22 @@ export function init(mapId, countryCountsUrl, geoJsonUrl) {
         attribution: '© OpenStreetMap'
     }).addTo(map);
 
-    Promise.all([
-        fetch(geoJsonUrl.toString()).then(res => res.json()),
-        fetch(countryCountsUrl.toString()).then(res => res.json())
-    ]).then(([geojson, countryCounts]) => {
+    fetch(geoJsonUrl.toString())
+        .then(res => res.json())
+        .then(geojson => {
         /**
-         * Gets color for number of people
-         * @param {int} d - number of people
-         * @returns color
-         * */
-        function getColor(d) {
-            return d > 50 ? '#08519c' :
-                d > 20 ? '#3182bd' :
-                    d > 10 ? '#6baed6' :
-                        d > 5 ? '#9ecae1' :
-                            d > 0 ? '#c6dbef' :
-                                '#f0f0f0';
-        }
+        * Gets color for number of people
+            * @param {int} d - number of people
+            * @returns color
+            * */
+            function getColor(d) {
+                return d > 50 ? '#08519c' :
+                    d > 20 ? '#3182bd' :
+                        d > 10 ? '#6baed6' :
+                            d > 5 ? '#9ecae1' :
+                                d > 0 ? '#c6dbef' :
+                                    '#f0f0f0';
+            }
 
         /**
          * style for countries

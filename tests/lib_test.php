@@ -29,9 +29,15 @@ require_once($CFG->dirroot . '/local/usercountrymap/lib.php');
  * @copyright   2025 andr3yqq <andrejsejanov@gmail.com>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
 final class lib_test extends \advanced_testcase {
-    public function test_local_usercountrymap_get_country_counts() {
+
+    /**
+     * Testing the translation of greeting messages.
+     *
+     * @covers ::local_usercountrymap_get_country_counts()
+     *
+     */
+    public function test_local_usercountrymap_get_country_counts(): void {
         $this->resetAfterTest();
 
         $generator = $this->getDataGenerator();

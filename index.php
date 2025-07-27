@@ -29,11 +29,6 @@ global $DB;
 $context = context_system::instance();
 $PAGE->requires->css(new moodle_url('/local/usercountrymap/vendor/leaflet/leaflet.css'));
 $PAGE->requires->js(new moodle_url('/local/usercountrymap/vendor/leaflet/leaflet.js'), true);
-$PAGE->requires->js_call_amd('local_usercountrymap/map', 'init', [
-        'usermap',
-        (new moodle_url('/local/usercountrymap/countries.php'))->out(false),
-        (new moodle_url('/local/usercountrymap/geo/countries.geo.json'))->out(false),
-]);
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/usercountrymap/index.php'));
 $PAGE->set_pagelayout('standard');
@@ -42,12 +37,21 @@ $PAGE->set_heading(get_string('pluginname', 'local_usercountrymap'));
 
 require_login();
 
-$allowviewmap = has_capability('local/usercountrymap:viewmap', $context);
-
 $output = $PAGE->get_renderer('local_usercountrymap');
 
+$countrycounts = local_usercountrymap_get_country_counts();
+
 $renderable = new \local_usercountrymap\output\countrymap();
+$table = new \local_usercountrymap\output\country_table($countrycounts);
+
+$PAGE->requires->js_call_amd('local_usercountrymap/map', 'init', [
+        'usermap',
+        $countrycounts,
+        (new moodle_url('/local/usercountrymap/geo/countries.geo.json'))->out(false),
+
+]);
 
 echo $output->header();
 echo $output->render($renderable);
+echo $output->render_country_table($table);
 echo $output->footer();

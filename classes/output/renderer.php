@@ -14,6 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
+namespace local_usercountrymap\output;
+
+use plugin_renderer_base;
+
 /**
  * Renderer for template
  *
@@ -21,15 +25,24 @@
  * @copyright   2025 andr3yqq <andrejsejanov@gmail.com>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-namespace local_usercountrymap\output;
-
-use plugin_renderer_base;
-
 class renderer extends plugin_renderer_base {
+
+    /**
+     * Rendering map
+     *
+     * @return string
+     */
     public function render_map($page) {
         $data = $page->export_for_template($this);
-        return parent::render_from_template('local_usercountrymap/map', $data);
-        //return $this->render_from_template('local_usercountrymap/map', []);
+        return parent::render_from_template('local_usercountrymap/countrymap', $data);
+    }
+    /**
+     * Rendering table
+     *
+     * @return string
+     */
+    public function render_country_table(country_table $table) {
+        $data = $table->export_for_template($this);
+        return parent::render_from_template('local_usercountrymap/country_table', $data);
     }
 }

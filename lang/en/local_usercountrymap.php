@@ -25,5 +25,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['countryusertable'] = 'List of country users';
+$string['displaytable'] = 'Display table of users by country';
+$string['displaytable_desc'] = 'Display information about count of users by country in table format below the map';
 $string['pluginname'] = 'User Country Map';
 $string['usercountrymap:viewmap'] = 'View user country map';

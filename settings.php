@@ -27,9 +27,18 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_usercountrymap_settings', new lang_string('pluginname', 'local_usercountrymap'));
+    $ADMIN->add('localplugins', $settings);
 
     // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedIf
     if ($ADMIN->fulltree) {
+        require_once($CFG->dirroot . '/local/usercountrymap/lib.php');
+
+        $settings->add(new admin_setting_configcheckbox(
+           'local_usercountrymap/displaytable',
+            get_string('displaytable', 'local_usercountrymap'),
+            get_string('displaytable_desc', 'local_usercountrymap'),
+            1
+        ));
         // TO-DO: Define actual plugin settings page and add it to the tree - {@link https://docs.moodle.org/dev/Admin_settings}.
     }
 }

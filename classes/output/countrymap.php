@@ -22,7 +22,19 @@ use templatable;
 use stdClass;
 use context_system;
 
-class countrymap implements renderable,templatable {
+/**
+ * Templatable for map rendering
+ *
+ * @package     local_usercountrymap
+ * @copyright   2025 andr3yqq <andrejsejanov@gmail.com>
+ * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class countrymap implements renderable, templatable {
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @return stdClass
+     */
     public function export_for_template(renderer_base $output): stdClass {
         global $USER;
 

@@ -46,7 +46,8 @@ function local_usercountrymap_get_country_counts() {
 
     global $DB;
 
-    $users = $DB->get_records_sql("SELECT country, COUNT(*) as count FROM {user} WHERE deleted = 0 AND country <> '' GROUP BY country");
+    $users = $DB->get_records_sql
+    ("SELECT country, COUNT(*) as count FROM {user} WHERE deleted = 0 AND country <> '' GROUP BY country");
 
     $countrycounts = [];
 
